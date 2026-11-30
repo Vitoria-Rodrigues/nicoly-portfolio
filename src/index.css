@@ -1,6 +1,63 @@
+:root{
+  /*Colors (Light Mode)*/
+  --bg-primary: #F9F8F3;      /* 60% */
+  --bg-secondary: #E7E8DC;    /* 30% */
+  --bg-secondary-hover: #D9DBD0;    
+  --accent: #4D5D33;          /* 10% */
+  --accent-hover: #3E4B29;
+  --accent-text: #F9F8F3;
+  --text-primary: #25291E;
+  --text-secondary: #525748;
+  --border-color: #c5c7b9;
+
+  /*Spacing*/
+  --space-2xs: clamp(0.25rem, 0.2rem + 0.2vw, 0.375rem);
+  --space-xs: clamp(0.5rem, 0.45rem + 0.25vw, 0.75rem);
+  --space-sm: clamp(0.75rem, 0.65rem + 0.4vw, 1rem);
+  --space-md: clamp(1rem, 0.85rem + 0.7vw, 1.5rem);
+  --space-lg: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
+  --space-xl: clamp(2rem, 1.6rem + 1.5vw, 3rem);
+
+  /*Typography*/
+  --font-size-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
+  --font-size-sm: clamp(0.875rem, 0.82rem + 0.2vw, 1rem);
+  --font-size-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --font-size-md: clamp(1.125rem, 1.05rem + 0.35vw, 1.35rem);
+  --font-size-lg: clamp(1.25rem, 1.15rem + 0.5vw, 1.65rem);
+  --font-size-xl: clamp(1.5rem, 1.35rem + 0.8vw, 2.1rem);
+
+  /*Border and Shadow*/
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+
+} 
+
+[data-theme="dark"] {
+  /* Colors (Dark Mode) */
+  --bg-primary: #141611;      /* 60% */
+  --bg-secondary: #20231B;    /* 30% */
+  --bg-secondary-hover: #373d2f;
+  --accent: #7F9A4B;          /* 10% */
+  --accent-hover: #A6BD7A;
+  --accent-text: #141611;
+  --text-primary: #F2F1EB;
+  --text-secondary: #B3B6A9;
+  --border-color: #2F3428;
+}
+
 *{
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   font-family: "Montserrat", sans-serif;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
