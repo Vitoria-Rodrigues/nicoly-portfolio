@@ -20,6 +20,7 @@ const NavBar = () => {
 
   return (
     <header className={classes.nav_container}>
+      <div className={classes.nav_inner}>
       <div className={classes.nav_brand}>
         <h2>Nicoly S. Souza</h2>
       </div>
@@ -29,7 +30,7 @@ const NavBar = () => {
         id="navigation-menu">
         <ul>
           <li>
-            <NavLink to="/" className={getLink} onClick={closeMenu}>
+            <NavLink to="/" end className={getLink} onClick={closeMenu}>
               <span className={classes.nav_text}>Home</span>
             </NavLink>
           </li>
@@ -64,6 +65,7 @@ const NavBar = () => {
         >
           {isOpen ? <FiX className={classes.menu_icon} /> : <FiMenu className={classes.menu_icon} />}
         </button>
+       </div>
       </div>
     </header>
   )
