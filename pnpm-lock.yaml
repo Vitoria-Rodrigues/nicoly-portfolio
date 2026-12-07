@@ -119,7 +119,7 @@ importers:
         version: 6.3.0(vite@8.3.8(@types/node@24.19.2))
       '@vitoria-rodrigues/agent-mesh':
         specifier: catalog:plugins-stack
-        version: https://codeload.github.com/Vitoria-Rodrigues/agent-mesh/tar.gz/05612cab5d6a69f1ec486ad419b8696f0a2a4a64
+        version: https://codeload.github.com/Vitoria-Rodrigues/agent-mesh/tar.gz/4ab09c876372190c7c775cd7801fe8e9167002b4
       eslint:
         specifier: catalog:tooling-stack
         version: 10.15.0
@@ -610,8 +610,8 @@ packages:
       oxc-transform-react:
         optional: true
 
-  '@vitoria-rodrigues/agent-mesh@https://codeload.github.com/Vitoria-Rodrigues/agent-mesh/tar.gz/05612cab5d6a69f1ec486ad419b8696f0a2a4a64':
-    resolution: {tarball: https://codeload.github.com/Vitoria-Rodrigues/agent-mesh/tar.gz/05612cab5d6a69f1ec486ad419b8696f0a2a4a64}
+  '@vitoria-rodrigues/agent-mesh@https://codeload.github.com/Vitoria-Rodrigues/agent-mesh/tar.gz/4ab09c876372190c7c775cd7801fe8e9167002b4':
+    resolution: {tarball: https://codeload.github.com/Vitoria-Rodrigues/agent-mesh/tar.gz/4ab09c876372190c7c775cd7801fe8e9167002b4}
     version: 1.2.0
 
   acorn-jsx@5.3.2:
@@ -1838,7 +1838,7 @@ snapshots:
       '@rolldown/pluginutils': 1.1.1
       vite: 8.3.8(@types/node@24.19.2)
 
-  '@vitoria-rodrigues/agent-mesh@https://codeload.github.com/Vitoria-Rodrigues/agent-mesh/tar.gz/05612cab5d6a69f1ec486ad419b8696f0a2a4a64': {}
+  '@vitoria-rodrigues/agent-mesh@https://codeload.github.com/Vitoria-Rodrigues/agent-mesh/tar.gz/4ab09c876372190c7c775cd7801fe8e9167002b4': {}
 
   acorn-jsx@5.3.2(acorn@8.19.0):
     dependencies:

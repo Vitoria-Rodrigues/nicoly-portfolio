@@ -8,9 +8,15 @@
   --accent-text: #F9F8F3;
   --text-primary: #25291E;
   --text-secondary: #525748;
+  --button-primary: #9d5338;
+  --button-secondary: #FFF;
+  --border-button: #854731;
   --border-color: #c5c7b9;
+  --status-badge: #E9F2EC;
+  --status-dot: #2D6A4F;
 
   /*Spacing*/
+  --space-3xs: clamp(0.115rem, 0.125rem + 0.1vw, 0.215rem);
   --space-2xs: clamp(0.25rem, 0.2rem + 0.2vw, 0.375rem);
   --space-xs: clamp(0.5rem, 0.45rem + 0.25vw, 0.75rem);
   --space-sm: clamp(0.75rem, 0.65rem + 0.4vw, 1rem);
@@ -25,6 +31,7 @@
   --font-size-md: clamp(1.125rem, 1.05rem + 0.35vw, 1.35rem);
   --font-size-lg: clamp(1.25rem, 1.15rem + 0.5vw, 1.65rem);
   --font-size-xl: clamp(1.5rem, 1.35rem + 0.8vw, 2.1rem);
+  --font-size-2xl: clamp(2rem, 1.65rem + 0.8vw, 2.5rem);
 
   /*Border and Shadow*/
   --radius-sm: 0.375rem;
@@ -46,7 +53,12 @@
   --accent-text: #141611;
   --text-primary: #F2F1EB;
   --text-secondary: #B3B6A9;
+  --button-primary: #b96242;
+  --button-secondary: #FFF;
+  --border-button: #924c32;
   --border-color: #2F3428;
+  --status-badge: #304135;
+  --status-dot: #5bb88a;
 }
 
 *{

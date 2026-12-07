@@ -1,0 +1,132 @@
+.home_main {
+    display: grid;
+    grid-template-columns: 1fr; 
+    justify-items: center;
+    align-items: center;            
+    gap: var(--space-lg);
+    padding: var(--space-lg) var(--space-md);
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.profile_picture {
+  display: block;
+  width: clamp(180px, 55vw, 240px);
+  flex-shrink: 0;
+}
+
+.profile_image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  border: 3px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+.right_side {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.status_badge{
+  background-color: var(--status-badge);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3xs) var(--space-xs);
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+  gap: .4rem;
+}
+
+.green_dot {
+  display: inline-flex;
+  align-items: center;
+  color: var(--status-dot);
+  transition: color 0.3s ease;
+}
+
+.text_badge{
+  font-size: .7rem;
+  font-weight: 500;
+}
+
+.name_profession{
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  margin-top: .5rem;
+}
+
+.name{
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+}
+
+.profession{
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.desc_container{
+  width: 80%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: .3rem;
+}
+
+.desc{
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+}
+
+.buttons_action {                                                                                                                            
+  width: 100%;                                                                                                                                
+  max-width: 270px;                                                                                                                           
+  display: grid;                                                                                                                              
+  grid-template-columns: 1fr 1fr;                                                                                                             
+  gap: var(--space-lg);  
+  margin-top: 1rem;                                                                                                                     
+}
+
+@media (min-width: 768px) {
+  .home_main {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    justify-items: stretch;
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .profile_picture {
+    width: clamp(300px, 42vw, 360px);
+  }
+
+  .right_side{
+    align-items: flex-start;
+  }
+  
+}
+
+@media (min-width: 1024px) {
+  .home_main {
+    gap: var(--space-xl);
+  }
+
+  .profile_picture {
+    width: clamp(360px, 34vw, 420px);
+  }
+
+  .buttons_action{
+    max-width: 350px;
+  }
+}

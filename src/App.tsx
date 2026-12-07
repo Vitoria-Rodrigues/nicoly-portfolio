@@ -1,9 +1,10 @@
 import './App.css'
+import Home from './section/Home/Home'
 
 function App() {
 
   return (
-   <h1>Nicoly project</h1>
+   <Home />
   )
 }
 
