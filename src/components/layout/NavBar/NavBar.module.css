@@ -1,7 +1,8 @@
 .nav_container {
     width: 100%;
     background-color: var(--bg-secondary, #E7E8DC);
-    position: relative;
+    position: sticky;
+    top: 0;
     border-bottom: 1px solid var(--border-color, #D5D7C8);
     box-shadow: var(--shadow-sm);
     z-index: 100;
@@ -10,23 +11,24 @@
 
 .nav_inner {
     width: 100%;
-    max-width: 1080px;
+    max-width: var(--container-max, 1080px);
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: var(--space-md, 1rem);
-    padding: var(--space-xs, 0.75rem) var(--space-md, 1rem);
+    padding: var(--space-xs, 0.75rem) var(--container-px, 1rem);
 }
 
 .nav_brand {
     flex-shrink: 0;
 }
 
-.nav_brand h2 {
+.brand_name {
     font-size: var(--font-size-md, 1.25rem);
     font-weight: 600;
     color: var(--text-primary, #25291E);
+    text-decoration: none;
     margin: 0;
     white-space: nowrap;
     transition: color 0.3s ease;
@@ -129,10 +131,10 @@
 @media (min-width: 768px) {
     .nav_inner {
         gap: var(--space-lg, 1.5rem);
-        padding: var(--space-xs, 0.75rem) var(--space-md, 1rem);
+        padding: var(--space-xs, 0.75rem) var(--container-px, 1rem);
     }
 
-    .nav_brand h2 {
+    .brand_name {
         font-size: var(--font-size-md);
     }
 

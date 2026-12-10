@@ -1,54 +1,82 @@
-import { useState } from "react";
-import { NavLink } from "react-router";
+import { useEffect, useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 import ThemeToggle from "../../ui/ThemeToggle/ThemeToggle";
 
 import classes from './NavBar.module.css';
 
+const NAV_ITEMS = [
+  { id: "home", label: "Home" },
+  { id: "sobre", label: "Sobre" },
+  { id: "projetos", label: "Projetos" },
+  { id: "servicos", label: "Serviços" },
+] as const;
+
 const NavBar = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const [activeSection, setActiveSection] = useState<string>("home");
+
+    useEffect(() => {
+        const sections = Array.from(document.querySelectorAll<HTMLElement>("section[id]"));
+        if (sections.length === 0) return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const visible = entries
+                    .filter((entry) => entry.isIntersecting)
+                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+                if (visible[0]?.target.id) {
+                    setActiveSection(visible[0].target.id);
+                }
+            },
+            {
+                rootMargin: "-30% 0px -55% 0px",
+                threshold: [0.1, 0.25, 0.5],
+            },
+        );
+
+        sections.forEach((section) => observer.observe(section));
+        return () => observer.disconnect();
+    }, []);
 
     const toggleMenu = () => {
         setIsOpen((prev) => !prev);
     };
 
-    const closeMenu = () => {
+    const handleNavClick = (sectionId: string) => {
+        setActiveSection(sectionId);
         setIsOpen(false);
     };
 
-    const getLink = ({isActive} : {isActive: boolean}) => isActive ? `${classes.link_item} ${classes.active}` : classes.link_item;
+    const getLinkClass = (sectionId: string) =>
+        activeSection === sectionId ? `${classes.link_item} ${classes.active}` : classes.link_item;
 
   return (
     <header className={classes.nav_container}>
       <div className={classes.nav_inner}>
       <div className={classes.nav_brand}>
-        <h2>Nicoly S. Souza</h2>
+        <a
+          href="#home"
+          className={classes.brand_name}
+          onClick={() => handleNavClick("home")}>
+          Nicoly S. Souza
+        </a>
       </div>
 
       <nav
         className={`${classes.nav_link} ${isOpen ? classes.open : ""}`}
         id="navigation-menu">
         <ul>
-          <li>
-            <NavLink to="/" end className={getLink} onClick={closeMenu}>
-              <span className={classes.nav_text}>Home</span>
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/sobre" className={getLink} onClick={closeMenu}>
-              <span className={classes.nav_text}>Sobre</span>
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/projetos" className={getLink} onClick={closeMenu}>
-              <span className={classes.nav_text}>Projetos</span>
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/servicos" className={getLink} onClick={closeMenu}>
-              <span className={classes.nav_text}>Servico</span>
-            </NavLink>
-          </li>
+          {NAV_ITEMS.map(({ id, label }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                className={getLinkClass(id)}
+                onClick={() => handleNavClick(id)}>
+                <span className={classes.nav_text}>{label}</span>
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
 
