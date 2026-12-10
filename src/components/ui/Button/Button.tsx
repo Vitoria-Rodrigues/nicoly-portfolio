@@ -1,15 +1,31 @@
-import type { CSSProperties, ButtonHTMLAttributes } from "react";
+import type {
+    AnchorHTMLAttributes,
+    ButtonHTMLAttributes,
+    CSSProperties,
+} from "react";
 import classes from "./Button.module.css";
 
 type ButtonVariant = "primary" | "secondary";
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface CommonButtonProps {
     title: string;
     variant?: ButtonVariant;
     backgroundColor?: string;
     color?: string;
     border?: string;
 }
+
+type ButtonAsButtonProps = CommonButtonProps &
+    ButtonHTMLAttributes<HTMLButtonElement> & {
+        href?: undefined;
+    };
+
+type ButtonAsAnchorProps = CommonButtonProps &
+    AnchorHTMLAttributes<HTMLAnchorElement> & {
+        href: string;
+    };
+
+type ButtonProps = ButtonAsButtonProps | ButtonAsAnchorProps;
 
 const Button = ({
     title,
@@ -18,7 +34,6 @@ const Button = ({
     color,
     border,
     className,
-    type = "button",
     ...rest
 }: ButtonProps) => {
     const dynamicStyle = {
@@ -31,12 +46,26 @@ const Button = ({
     .filter(Boolean)
     .join(" ");
 
+  if ("href" in rest && rest.href) {
+    return (
+      <a
+        className={buttonClasses}
+        style={dynamicStyle}
+        {...rest}
+      >
+        <span>{title}</span>
+      </a>
+    );
+  }
+
+  const { type = "button", ...buttonRest } = rest as ButtonHTMLAttributes<HTMLButtonElement>;
+
   return (
     <button
       className={buttonClasses}
       style={dynamicStyle}
       type={type}
-      {...rest}
+      {...buttonRest}
     >
       <span>{title}</span>
     </button>

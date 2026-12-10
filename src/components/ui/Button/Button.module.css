@@ -7,6 +7,7 @@
     justify-content: center;
     align-items: center;
     text-align: center;
+    text-decoration: none;
     color: var(--btn-color,#fff);
     border: var(--btn-border, none);
     border-radius: .4rem;
