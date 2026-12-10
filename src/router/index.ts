@@ -1,6 +1,6 @@
 import { createBrowserRouter, redirect } from 'react-router';
+import App from '../App';
 import RootLayout from '../components/layout/RootLayout/RootLayout';
-import { Home } from '../section';
 
 export const router = createBrowserRouter([
   {
@@ -9,7 +9,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        Component: Home,
+        Component: App,
       },
     ],
   },

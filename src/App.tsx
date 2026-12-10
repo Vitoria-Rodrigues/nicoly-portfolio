@@ -1,11 +1,13 @@
-import './App.css'
-import Home from './section/Home/Home'
+import './App.css';
+import { About, Home } from './section';
 
 function App() {
-
   return (
-   <Home />
-  )
+    <>
+      <Home />
+      <About />
+    </>
+  );
 }
 
-export default App
+export default App;
